@@ -5,7 +5,7 @@
 //   late-events  carriers deliver scans late and out of order, as they do every day
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { fetchStatus, type CarrierClient } from '../src/tracking/poller.js';
+import { getCarrierStatus, type CarrierClient } from '../src/tracking/poller.js';
 import { project } from '../src/tracking/projection.js';
 import { CarrierError, type StatusEvent } from '../src/tracking/types.js';
 
@@ -24,7 +24,7 @@ async function inc0611(): Promise<Result> {
       throw new CarrierError(503);
     },
   };
-  await fetchStatus('TW-1', { carrier: 'swiftship', client: down, sleep: async (ms) => void waits.push(ms), random: () => 1 }).catch(() => {});
+  await getCarrierStatus('TW-1', { carrier: 'swiftship', client: down, sleep: async (ms) => void waits.push(ms), random: () => 1 }).catch(() => {});
   const perPoll = calls;
   const waitList = waits.join(', ') || 'none';
 
@@ -35,7 +35,7 @@ async function inc0611(): Promise<Result> {
       throw new CarrierError(404);
     },
   };
-  await fetchStatus('TW-404', { carrier: 'swiftship', client: unknown, sleep: async () => {} }).catch(() => {});
+  await getCarrierStatus('TW-404', { carrier: 'swiftship', client: unknown, sleep: async () => {} }).catch(() => {});
 
   return {
     'carrier calls per failed poll': perPoll,

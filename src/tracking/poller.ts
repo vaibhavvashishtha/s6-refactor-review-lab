@@ -22,7 +22,7 @@ function toStatus(carrier: CarrierName, code: string): Status | undefined {
   return carrier === 'swiftship' ? mapSwiftShip(code) : mapDakota(code);
 }
 
-export async function fetchStatus(shipmentId: string, deps: PollDeps): Promise<StatusEvent[]> {
+export async function getCarrierStatus(shipmentId: string, deps: PollDeps): Promise<StatusEvent[]> {
   const raw = await retryWithBackoff(() => deps.client.getEvents(shipmentId), {
     ...POLL_RETRY,
     sleep: deps.sleep,
