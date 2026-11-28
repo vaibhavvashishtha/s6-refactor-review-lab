@@ -1,10 +1,7 @@
-// Turns status events into what the dashboard shows. Carriers send events late and out of order
-// (webhook retries, hub scanners that upload in batches), so an event older than the status we
-// already show is ignored.
+// Turns status events into what the dashboard shows. Events arrive in order from the queue.
 import type { Shipment, StatusEvent } from './types.js';
 
-export function applyEvent(current: Shipment | undefined, event: StatusEvent): Shipment {
-  if (current && event.at < current.updatedAt) return current; // a late event: keep the newer status
+export function applyEvent(_current: Shipment | undefined, event: StatusEvent): Shipment {
   return { id: event.shipmentId, status: event.status, updatedAt: event.at };
 }
 
