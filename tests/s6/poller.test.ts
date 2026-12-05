@@ -21,6 +21,11 @@ describe('fetchStatus', () => {
     expect(events.map((e) => e.status)).toEqual(['PICKED_UP', 'DELIVERED']);
   });
 
+  it('translates a SwiftShip hub scan', async () => {
+    const events = await fetchStatus('TW4', { carrier: 'swiftship', client: client({ TW4: [{ code: 'HUB', at: '2026-11-02T08:00:00Z' }] }), sleep });
+    expect(events[0]?.status).toBe('IN_TRANSIT');
+  });
+
   it('translates Dakota codes, including a hub scan', async () => {
     const events = await fetchStatus('TW2', { carrier: 'dakota', client: client({ TW2: [{ code: '35', at: '2026-11-02T08:00:00Z' }] }), sleep });
     expect(events[0]?.status).toBe('IN_TRANSIT');
