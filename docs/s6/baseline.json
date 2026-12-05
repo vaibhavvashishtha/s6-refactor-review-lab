@@ -1,0 +1,13 @@
+{
+  "inc-0611": {
+    "carrier calls per failed poll": 3,
+    "waits between calls (ms)": "500, 1000",
+    "calls for an unknown shipment (404)": 1,
+    "carrier calls in one polling cycle at 50,000 shipments": 150000
+  },
+  "late-events": {
+    "shipments delivered": 500,
+    "shown as delivered on the dashboard": 500,
+    "delivered shipments shown as in transit again": 0
+  }
+}
