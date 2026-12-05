@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git push *)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Edit(./docs/s6/incident-INC-0611.md)",
+      "Edit(./docs/s6/review-checklist.md)",
+      "Edit(./docs/s6/baseline.json)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/task-scope.mjs\""
+          }
+        ]
+      }
+    ]
+  }
+}
