@@ -123,3 +123,6 @@ Behind? `git diff origin/s6/review-start origin/s6/solution -- docs/s6/decisions
 | Your decisions.md edits vanished | You edited while detached. `git switch -` back to your branch and redo, or `git stash` first |
 | `Blocked by task boundary` | `npm run task -- T-601` (only `docs/s6/decisions.md` is in scope) |
 | `Model blocked by guardrail` | `npm run pin-sonnet`, then restart `claude` |
+| `No test files found` | You're in a subfolder. `cd "$(git rev-parse --show-toplevel)"`, then `npm test` (not `npx vitest`) |
+| `sh: 1: tsx: not found` or `vitest: not found` | Dependencies aren't installed in this clone: `npm ci` |
+| `fatal: invalid reference: s6/...` | The branches are under `origin/`: use `origin/s6/review-start` (or `git fetch origin` first) |
